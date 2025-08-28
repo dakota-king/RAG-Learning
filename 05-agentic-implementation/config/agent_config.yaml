@@ -1,0 +1,145 @@
+# Agentic RAG System Configuration
+
+# Agent Configuration
+agent:
+  type: "react"  # Options: react, plan_execute, self_rag
+  max_iterations: 10
+  confidence_threshold: 0.7
+  
+  # LLM Configuration for agent reasoning
+  llm:
+    reasoning_model: "gpt-4"  # Model for complex reasoning
+    action_model: "gpt-3.5-turbo"  # Model for action selection
+    temperature: 0.1
+    max_tokens: 500
+    
+  # Agent-specific settings
+  react:
+    enable_self_correction: true
+    max_tool_failures: 3
+    
+  plan_execute:
+    planning_model: "gpt-4"
+    execution_model: "gpt-3.5-turbo"
+    max_plan_steps: 8
+    enable_plan_revision: true
+    
+  self_rag:
+    reflection_threshold: 0.6
+    max_retrieval_attempts: 3
+    enable_adaptive_retrieval: true
+
+# Tool Configuration
+tools:
+  enabled:
+    - vector_search
+    - calculator
+    - statistics
+    - unit_converter
+    - text_analysis
+    - data_analysis
+    # - web_search  # Uncomment to enable web search
+    # - web_scrape  # Uncomment to enable web scraping
+    # - api_call    # Uncomment to enable API calls
+    # - weather     # Uncomment to enable weather data
+  
+  # Tool-specific settings
+  vector_search:
+    top_k: 5
+    similarity_threshold: 0.0
+    max_context_length: 4000
+    
+  web_search:
+    provider: "duckduckgo"  # Options: google, duckduckgo
+    max_results: 5
+    safe_search: "moderate"
+    
+  calculator:
+    precision: 6
+    max_expression_length: 1000
+    
+  statistics:
+    default_operations: ["mean", "median", "std"]
+    precision: 4
+    
+  text_analysis:
+    default_analysis: "basic"  # Options: basic, detailed, sentiment, keywords
+    max_text_length: 10000
+    
+  data_analysis:
+    max_data_points: 10000
+    enable_pandas: true
+
+# RAG Component Configuration
+rag:
+  # Vector Store
+  vector_store:
+    type: "chroma"  # Options: chroma, faiss
+    collection_name: "agentic_rag_kb"
+    persist_directory: "./agentic_chroma_db"
+    similarity_metric: "cosine"
+    
+  # Embeddings
+  embeddings:
+    model_name: "sentence-transformers/all-MiniLM-L6-v2"
+    dimension: 384
+    batch_size: 32
+    cache_dir: "./agentic_embedding_cache"
+    
+  # Document Processing
+  document_processing:
+    chunk_size: 500
+    chunk_overlap: 50
+    max_file_size_mb: 100
+
+# Performance Configuration
+performance:
+  # Caching
+  enable_caching: true
+  cache_ttl_seconds: 3600
+  
+  # Parallel Processing
+  enable_parallel_tools: false
+  max_parallel_workers: 4
+  
+  # Timeouts
+  tool_timeout_seconds: 30
+  llm_timeout_seconds: 60
+  
+  # Rate Limiting
+  max_queries_per_minute: 60
+  max_tool_calls_per_query: 20
+
+# Logging Configuration
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR
+  log_file: "./logs/agentic_rag.log"
+  enable_trace_logging: true
+  max_log_size_mb: 100
+
+# Security Configuration
+security:
+  # API Keys (use environment variables in production)
+  openai_api_key_env: "OPENAI_API_KEY"
+  anthropic_api_key_env: "ANTHROPIC_API_KEY"
+  google_api_key_env: "GOOGLE_API_KEY"
+  
+  # Web scraping limits
+  max_url_length: 2048
+  allowed_domains: []  # Empty list allows all domains
+  blocked_domains: 
+    - "localhost"
+    - "127.0.0.1"
+    - "0.0.0.0"
+  
+  # Tool execution limits
+  max_calculation_complexity: 1000
+  max_text_analysis_length: 50000
+  enable_code_execution: false
+
+# Development Configuration
+development:
+  debug_mode: false
+  mock_llm_responses: false
+  enable_tool_mocking: false
+  verbose_logging: false

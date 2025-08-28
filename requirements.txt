@@ -1,0 +1,48 @@
+# Core RAG Dependencies
+langchain==0.1.0
+langchain-community==0.0.13
+langchain-openai==0.0.5
+langchain-anthropic==0.1.1
+
+# Vector Databases
+chromadb==0.4.22
+pinecone-client==3.0.3
+weaviate-client==4.4.1
+
+# Document Processing
+pypdf==4.0.1
+python-docx==1.1.0
+beautifulsoup4==4.12.2
+unstructured==0.12.4
+
+# Embeddings and Models
+sentence-transformers==2.2.2
+transformers==4.36.2
+torch==2.1.2
+numpy==1.24.4
+
+# Agentic RAG Tools
+openai==1.6.1
+anthropic==0.8.1
+requests==2.31.0
+httpx==0.26.0
+
+# Data Processing
+pandas==2.1.4
+tiktoken==0.5.2
+faiss-cpu==1.7.4
+
+# Evaluation
+ragas==0.1.0
+datasets==2.16.1
+
+# Utilities
+python-dotenv==1.0.0
+streamlit==1.29.0
+gradio==4.15.0
+jupyter==1.0.0
+
+# Development
+pytest==7.4.4
+black==23.12.1
+flake8==7.0.0
